@@ -1,11 +1,11 @@
 # Resume
 
-Cynthia Li's resume, built with the [AltaCV](https://github.com/liantze/AltaCV) LaTeX class.
+Cynthia Li's resume, in a single-column ATS-friendly LaTeX layout.
 
 ## Build
 
 ```sh
-pdflatex isso.tex
+pdflatex resume.tex
 ```
 
-Files: `isso.tex` (main content), `page1sidebar.tex` (skills sidebar), `altacv.cls` (template class).
+Requires a TeX Live install with the `lato` font package.

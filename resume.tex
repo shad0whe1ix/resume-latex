@@ -1,0 +1,84 @@
+%% Single-column, ATS-friendly resume. Build: pdflatex resume.tex
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default]{lato}
+\usepackage[margin=0.7in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = *} % keep "fi"/"fl" as plain letters for ATS keyword matching
+
+% Make the PDF text extract cleanly (ligatures, special glyphs) for ATS parsers
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{accent}{HTML}{3E0097}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{-0.6em}\color{accent}\rule{\linewidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{0.9em}{0.5em}
+
+\setlist[itemize]{leftmargin=1.2em,topsep=0.2em,itemsep=0.15em,parsep=0pt}
+
+% \role{Title}{Company}{Dates}
+\newcommand{\role}[3]{\textbf{#1}, #2 \hfill #3\par}
+
+\begin{document}
+
+{\LARGE\bfseries Cynthia Li}\par\vspace{0.3em}
+Metro Vancouver, BC \,|\, \href{mailto:shadowcharmeleon@gmail.com}{shadowcharmeleon@gmail.com} \,|\, \href{https://linkedin.com/in/sqlCynthia}{linkedin.com/in/sqlCynthia} \,|\, \href{https://github.com/shad0whe1ix}{github.com/shad0whe1ix}
+
+\section{Summary}
+Full-stack software engineer with 4.5 years at Amplitude building product features in TypeScript and MongoDB, including AI-powered features. Leads cross-team launches with engineering and product partners, onboards new engineers, contributes to design reviews, and owns production reliability on call. Seeking Software Engineer II and Senior Software Engineer roles.
+
+\section{Experience}
+
+%% TODO(Cynthia): confirm exact title (e.g. Software Engineer II).
+%% Add a number wherever marked [#]: surfaces, teams, tickets, users, % improvements.
+\role{Software Engineer}{Amplitude}{Jul 2022 \textendash{} Present}
+\begin{itemize}
+  \item Led cross-team delivery of in-product pricing package changes, updating plan limits and behaviour across many product surfaces in coordination with engineers and PMs from multiple teams % [#] surfaces / teams
+  \item Delivered a public-facing integration catalog by exposing integration data from an internal database, partnering across teams to make it the customer-facing source of truth
+  \item Built AI-powered product features end to end across frontend, backend and data layers in TypeScript and MongoDB % TODO: name the feature(s) and impact
+  \item Resolved the most on-call tickets on the team, triaging and fixing production issues across the stack % [#] tickets, or "top of N engineers"
+  \item Onboarded new engineers to the codebase and team processes, and contributed to technical design reviews
+\end{itemize}
+
+\vspace{0.5em}
+%% TODO(Cynthia): confirm title (co-op vs intern).
+\role{Software Engineering Co-op}{Super (formerly SnapCommerce)}{Sep 2021 \textendash{} Dec 2021}
+\begin{itemize}
+  \item Developed backend API endpoints for SnapMoney, a new fintech product, during its initial development
+\end{itemize}
+
+\vspace{0.5em}
+\role{Software Development Engineer Intern}{Amazon Web Services}{May 2021 \textendash{} Aug 2021}
+\begin{itemize}
+  \item Led parallelization of two commonly used customer workflows to reduce run time, defining metrics to measure impact and guide design decisions
+\end{itemize}
+
+\vspace{0.5em}
+\role{Software Developer Co-op}{Intuit}{Jan 2020 \textendash{} Aug 2020}
+\begin{itemize}
+  \item Shipped 40+ bug fixes and features in React and JavaScript on an agile team, and revived the team's integration testing suite
+\end{itemize}
+
+\section{Skills}
+\textbf{Languages:} TypeScript, JavaScript, Python, Java, SQL\par
+\textbf{Frameworks \& Data:} React, MongoDB, Jest, Cypress\par
+\textbf{AI Tools:} Claude Code, Codex\par
+\textbf{Collaboration:} Linear, Confluence, Slack
+
+\section{Education}
+\role{B.Sc. Computer Engineering, Software Specialization}{University of Alberta}{2017 \textendash{} 2022}
+
+\section{Interests}
+Snowboarding, badminton, PC building, personal audio, watercolour painting, digital art, fountain pens
+
+\end{document}
